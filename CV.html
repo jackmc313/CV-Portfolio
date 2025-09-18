@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jack McCarthy - Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2c3e50;
+      --secondary: #3498db;
+      --bg: #f4f4f9;
+      --text: #333;
+    }
+    
+    html {
+	scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.8rem;
+    }
+
+    header p {
+      margin: 0.5rem 0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 0.7rem 1.2rem;
+      background: var(--secondary);
+      color: #fff;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn:hover {
+      background: #2980b9;
+    }
+
+    .social-links {
+      margin-top: 1rem;
+    }
+
+    .social-links a {
+      color: #fff;
+      margin: 0 0.5rem;
+      font-size: 1.4rem;
+      transition: color 0.2s;
+    }
+
+    .social-links a:hover {
+      color: var(--secondary);
+    }
+
+    nav {
+      background: #34495e;
+      padding: 0.6rem;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      border-left: 5px solid var(--secondary);
+      padding-left: 0.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .skill i {
+      color: var(--secondary);
+      margin-right: 0.5rem;
+    }
+
+    .progress {
+      background: #e1e1e1;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 12px;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--secondary);
+    }
+
+    /* Jobs/Projects */
+    .job, .project {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .job h3, .project h3 {
+      margin: 0;
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+
+    .job p, .project p {
+      margin: 0.3rem 0 0.8rem;
+      color: #666;
+      font-style: italic;
+    }
+
+    .project {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.6s ease-out;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      background: var(--primary);
+      color: #fff;
+      padding: 1.5rem 1rem;
+      margin-top: 3rem;
+    }
+
+    footer .social-links a {
+      color: #fff;
+      font-size: 1.3rem;
+    }
+    footer .social-links a:hover {
+      color: var(--secondary);
+    }
+.skills-circle {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  margin-top: 2rem;
+}
+
+.skill-circle {
+  position: relative;
+  width: 120px;
+  height: 120px;
+}
+
+.skill-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.skill-circle circle {
+  fill: none;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.skill-circle circle.bg {
+  stroke: #e1e1e1;
+}
+
+.skill-circle circle.progress {
+  stroke: #3498db;
+  stroke-dasharray: 283; /* 2πr */
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 1.5s ease-out;
+}
+
+.skill-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.skill-circle.animate circle.progress {
+  stroke-dashoffset: calc(283 - (283 * var(--percentage)) / 100);
+}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Jack McCarthy</h1>
+    <p>Computer Science Student • Dublin</p>
+    <p>📞 +353 83 815 7686 | 📧 jackmccarthy240@gmail.com</p>
+    <a href="Jack_McCarthy_CV.pdf" class="btn" download><i class="fa-solid fa-download"></i> Download CV</a>
+    <div class="social-links">
+      <a href="https://github.com/jackmc313" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/jack-mccarthy-292a46310/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+  </header>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+  </nav>
+
+  <div class="container">
+    <section id="about">
+      <h2>About Me</h2>
+      <p>I am a diligent, customer-focused worker with a strong growth mindset. Currently in my second year studying Computer Science at TUD Grangegorman, I am seeking part-time opportunities while building my skills in tech and teamwork.</p>
+    </section>
+
+    <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-circle">
+    <div class="skill-circle" data-percentage="100">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" class="bg"></circle>
+        <circle cx="50" cy="50" r="45" class="progress"></circle>
+      </svg>
+      <div class="skill-text"><i class="fa-solid fa-users"></i> Customer Service</div>
+    </div>
+    <div class="skill-circle" data-percentage="90">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" class="bg"></circle>
+        <circle cx="50" cy="50" r="45" class="progress"></circle>
+      </svg>
+      <div class="skill-text"><i class="fa-solid fa-code"></i> Python / C / HTML</div>
+    </div>
+    <div class="skill-circle" data-percentage="85">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" class="bg"></circle>
+        <circle cx="50" cy="50" r="45" class="progress"></circle>
+      </svg>
+      <div class="skill-text"><i class="fa-solid fa-people-group"></i> Teamwork & Leadership</div>
+    </div>
+    <div class="skill-circle" data-percentage="95">
+      <svg viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" class="bg"></circle>
+        <circle cx="50" cy="50" r="45" class="progress"></circle>
+      </svg>
+      <div class="skill-text"><i class="fa-solid fa-laptop"></i> MS Office & Google Suite</div>
+    </div>
+  </div>
+</section>
+
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <div class="job">
+        <h3>Installation Technician - S.A.I.L</h3>
+        <p>Jun–Aug 2022, Aug 2024-Present</p>
+        <ul>
+          <li>Installed data systems at The New Children’s Hospital, Dublin.</li>
+          <li>Worked in a team of five to install multiple data centres.</li>
+          <li>Delivered goods to companies incl. Amazon, Twitter, Facebook.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Catalogue Seller - Dublin Horse Show</h3>
+        <p>Aug 2023</p>
+        <ul>
+          <li>Sold catalogues/programs to visitors at the RDS.</li>
+          <li>Assisted with directions and handled transactions.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Qualified GAA Referee - Go Games</h3>
+        <p>May 2021 – 2023</p>
+        <ul>
+          <li>Refereed U8–U12 Gaelic football & hurling matches.</li>
+          <li>Submitted match reports to the County Board.</li>
+          <li>Taught young players skills and sportsmanship.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Raheny GAA “Ógra” Coach</h3>
+        <p>Jan 2020 – Jan 2021</p>
+        <ul>
+          <li>Coached 175+ children aged 3–4 in GAA and hurling basics.</li>
+          <li>Planned and executed drills and athletic activities.</li>
+          <li>Provided feedback to parents and ensured child safety.</li>
+        </ul>
+      </div>
+
+      <div class="job">
+        <h3>Open Day Tour Guide - Clonturk Community College</h3>
+        <p>2017 – 2023</p>
+        <ul>
+          <li>Guided tours for parents and pupils during school open days.</li>
+          <li>Presented school subjects and facilities, answered queries.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project">
+        <h3>Personal Website</h3>
+        <p>2025</p>
+        <p>Built my own CV and portfolio website using HTML and CSS.</p>
+      </div>
+      <div class="project">
+	<h3>Java machine learning project</h3>
+	<p>2025</p>
+	<p>A 4 level predictive model app that takes in a data set and trains itself based on that, dynamically adjusts depending on data being added.</p>
+      </div>
+      <div class="project">
+        <h3>College Coding Assignments</h3>
+        <p>2023–Present</p>
+        <p>Learning Python, C, HTML and many more languages - developed small apps and scripts for coursework.</p>
+      </div>
+
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <p><strong>Technological Univeristy Dublin</strong>, Bachelor of Science (Honours) in Computer Science (Infrastructure) (2023-Present)</p>
+      <p>Currently achieving a strong second class honours, Grade 1</p>
+      <p><strong>Clonturk Community College</strong>, Dublin (2017–2023) – Leaving Cert (454 points)</p>
+      <ul>
+        <li>English (H3), Maths (H3), Irish (H4), PE (H3), DCG (H4), Physics (H5), French (H5), LCVP (Distinction)</li>
+      </ul>
+    </section>
+  </div>
+  <footer>
+    <p>&copy; 2024 Jack McCarthy</p>
+    <div class="social-links">
+      <a href="https://github.com/jackmc313" target="_blank"><i class="fa-brands fa-github"></i></a>
+      <a href="https://www.linkedin.com/in/jack-mccarthy-292a46310/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+  </footer>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const circles = document.querySelectorAll(".skill-circle");
+    circles.forEach(circle => {
+      const percent = circle.dataset.percentage;
+      circle.style.setProperty("--percentage", percent);
+      setTimeout(() => {
+        circle.classList.add("animate");
+      }, 300);
+    });
+  });
+</script>
+
+</body>
+</html>
